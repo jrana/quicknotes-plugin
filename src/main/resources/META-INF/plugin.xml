@@ -1,0 +1,44 @@
+<idea-plugin>
+    <id>com.quicknotes</id>
+    <name>QuickNotes</name>
+    <version>1.0.0</version>
+    <vendor email="support@quicknotes.dev" url="https://github.com/quicknotes">QuickNotes</vendor>
+
+    <description><![CDATA[
+        <p><b>QuickNotes</b> — A fast, elegant notes panel for IntelliJ IDEA.</p>
+        <ul>
+            <li>Add, edit, delete, and search multiple notes</li>
+            <li>Navigate between notes with toolbar buttons</li>
+            <li>Toggle line numbers (global)</li>
+            <li>Customize font size and text color (global)</li>
+            <li>Two-way Evernote sync via OAuth</li>
+            <li>Full Unicode / multi-language support</li>
+        </ul>
+        <p>Notes are stored at the application level and shared across all projects.</p>
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+
+        <!-- Right-anchored tool window -->
+        <toolWindow
+            id="QuickNotes"
+            anchor="right"
+            secondary="false"
+            factoryClass="com.quicknotes.ui.QuickNotesToolWindowFactory"
+            icon="/icons/quicknotes.svg"/>
+
+        <!-- Application-level persistent state — stored in quicknotes.xml -->
+        <applicationService
+            serviceImplementation="com.quicknotes.state.QuickNotesAppState"/>
+
+        <!-- Settings → Tools → QuickNotes -->
+        <applicationConfigurable
+            parentId="tools"
+            instance="com.quicknotes.settings.QuickNotesConfigurable"
+            id="com.quicknotes.QuickNotesConfigurable"
+            displayName="QuickNotes"/>
+
+    </extensions>
+</idea-plugin>
